@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Interativo de Cursos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Cabeçalho -->
+
+    <header class= "topo"> 
+        <div class="container">
+            <p class= "identificacao">Linguagens de Script para a Web</p>
+            <h1 id="titulo-principal">Painel Interativo de Cursos</h1>
+            <p id= "subtitulo">Explore os cursos e conheça suas principais características.</p>
+            <button id="btn-tema" class="botao botao--secundario" type="button">Alternar destaque</button>
+        </div>
+    </header>
+
+<!-- Cabeçalho -->
+
+<!-- Busca e Filtro -->
+
+    <main class="container">
+        <section class="painel-filtros">
+        <div class="campo">
+            <label for="campo-busca">Buscar curso</label>
+            <input id="campo-busca" type="search" placeholder="Digite o nome do curso . . .">
+        </div>
+        <div class="campo">
+            <label for="filtro-area">Filtrar por área</label>
+            <select id="filtro-area">
+                <option value="todos">Todas as áreas</option>
+                <option value="programacao">Programação</option>
+                <option value="infraestrutura">Infraestrutura</option>
+                <option value="design">Design</option>
+                <option value="banco-de-dados">Banco de Dados</option>
+            </select>
+        </div>
+        <button id="btn-limpar" class="botao" type="button">Limpar filtros</button>
+        </section>
+
+<!-- Busca e Filtro -->
+
+<!-- Mensagem -->
+        <p id="mensagem" class="mensagem" role="status"> Explore os cursos disponíveis.</p>
+        <section id="lista-cursos" class="grade-cursos" aria-label="Lista de cursos">
+
+            <!-- Cartão 1 -->
+
+            <article class="card-curso" data-area="programacao">
+                <h2>JavaScript para Web</h2>
+                <p class="descricao">Fundamentos da programação para páginas web.</p>
+                <button class="botao botao--principal" type="button" data-acao="detalhes">Ver detalhes</button>
+                <p class="detalhes oculto">Variáveis, funções, DOM e eventos.</p>
+                <button class="botao botao--perigo" type="button" data-acao="remover">Remover</button>
+            </article>
+
+            <!-- Cartão 2 -->
+
+            <article class="card-curso" data-area="design">
+                <h2>Básico de CSS e HTML para Web</h2>
+                <p class="descricao">Fundamentos da programação de texto e estilo.</p>
+                <button class="botao botao--principal" type="button" data-acao="detalhes">Ver detalhes</button>
+                <p class="detalhes oculto">estrutura, tags, atributos e classes.</p>
+                <button class="botao botao--perigo" type="button" data-acao="remover">Remover</button>
+            </article>
+
+            <!-- Cartão 3 -->
+
+            <article class="card-curso" data-area="infraestrutura">
+                <h2>Infraestrutura de Redes</h2>
+                <p class="descricao"> Aprenda os fundamentos de redes de computadores e infraestrutura de TI.</p>
+                <button class="botao botao--principal" type="button" data-acao="detalhes">Ver detalhes</button>
+                <p class="detalhes oculto">Endereçamento IP, roteadores, switches, servidores e configuração de redes.</p>
+                <button class="botao botao--perigo" type="button" data-acao="remover">Remover</button>
+            </article>
+
+            <!-- Cartão 4 -->
+            <article class="card-curso card-especial" data-area="banco-de-dados">
+                <h2>Linguagem SQL</h2>
+                <p class="descricao">Guia completo de SQL(Structured Query Language)</p>
+                <button class="botao botao--principal" type="button" data-acao="detalhes">Ver detalhes</button>
+                <p class="detalhes oculto">tabelas, DQL, DML, DDL e TCL</p>
+                <button class="botao botao--perigo" type="button" data-acao="remover">Remover</button>
+            </article>
+        </section>
+
+
+        <section class="painel-cadastro">
+            <h2>Adicionar curso</h2>
+            <form id="form-cadastro">
+            <div class="campo">
+                <label for="nome-curso">Nome do curso</label>
+                <input id="nome-curso" type="text" placeholder="Ex.: Python">
+            </div>
+
+            <div class="campo">
+                <label for="area-curso">Área</label>
+                <select id="area-curso" name="area" required>
+                    <option value="">Selecione uma área</option>
+                    <option value="programacao">Programação</option>
+                    <option value="infraestrutura">Infraestrutura</option>
+                    <option value="design">Design</option>
+                    <option value="banco-de-dados">Banco de Dados</option>
+                </select>
+            </div>
+
+            <button class="botao botao--principal" type="submit">Cadastrar curso</button>
+        </form>
+        </section>
+    </main>
+    <footer class="rodape"><p>Projeto didático - JavaScript e DOM</p></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
