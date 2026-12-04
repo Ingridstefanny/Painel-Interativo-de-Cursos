@@ -1,13 +1,27 @@
 /*Selecionar os elementos */
 const titulo = document.getElementById("titulo-principal");
-const subtitulo = document . querySelector ("#subtitulo") ;
-const campoBusca = document . querySelector ("#campo-busca") ;
-const filtroArea = document . querySelector ("#filtro-area");
-const mensagem = document . querySelector ("#mensagem") ;
-const lista = document. querySelector ("#lista-cursos") ;
-const formulario = document . querySelector ("#form-cadastro");
-const btnTema = document . querySelector ("#btn-tema") ;
-const btnLimpar = document . querySelector ("#btn-limpar");
+const subtitulo = document.querySelector ("#subtitulo") ;
+const campoBusca = document.querySelector ("#campo-busca") ;
+const filtroArea = document.querySelector ("#filtro-area");
+const mensagem = document.querySelector ("#mensagem") ;
+const lista = document.querySelector ("#lista-cursos") ;
+const formulario = document.querySelector ("#form-cadastro");
+const btnTema = document.querySelector ("#btn-tema") ;
+const btnLimpar = document.querySelector ("#btn-limpar");
+
+const NOMES_AREA = {
+ programacao: "Programação",
+ infraestrutura: "Infraestrutura",
+ design: "Design"
+};
+const CURSOS_INICIAIS = [
+ { id: 1, nome: "JavaScript para Web", area: "programacao",
+ descricao: "Fundamentos da programação para páginas web." },
+ { id: 2, nome: "Montagem e Manutenção", area: "infraestrutura",
+ descricao: "Componentes, diagnóstico e manutenção." },
+ { id: 3, nome: "Design de Interfaces", area: "design",
+ descricao: "Organização visual e prototipação." }
+];
 
 /*Mostrar mensagem*/
 function mostrarMensagem(texto, tipo = "info") {
