@@ -9,6 +9,7 @@ const formulario = document.querySelector ("#form-cadastro");
 const btnTema = document.querySelector ("#btn-tema") ;
 const btnLimpar = document.querySelector ("#btn-limpar");
 
+/*DADOS */
 const NOMES_AREA = {
  programacao: "Programação",
  infraestrutura: "Infraestrutura",
@@ -22,6 +23,30 @@ const CURSOS_INICIAIS = [
  { id: 3, nome: "Design de Interfaces", area: "design",
  descricao: "Organização visual e prototipação." }
 ];
+
+/* CRIAR CARD */
+function criarCardCurso(curso) {
+ const card = document.createElement("article");
+ card.classList.add("card-curso");
+ card.dataset.id = curso.id;
+ card.dataset.area = curso.area;
+ const tituloCard = document.createElement("h2");
+ tituloCard.textContent = curso.nome;
+ const descricao = document.createElement("p");
+ descricao.classList.add("descricao");
+ descricao.textContent = curso.descricao;
+ const detalhes = document.createElement("p");
+ detalhes.classList.add("detalhes", "oculto");
+ detalhes.textContent = `Área: ${NOMES_AREA[curso.area]} · código ${curso.id}`;
+ card.append(
+ tituloCard,
+ descricao,
+ criarBotao("Ver detalhes", "detalhes", "botao--principal"),
+ detalhes,
+ criarBotao("Remover", "remover", "botao--perigo")
+ );
+ return card;
+}
 
 /*Mostrar mensagem*/
 function mostrarMensagem(texto, tipo = "info") {
