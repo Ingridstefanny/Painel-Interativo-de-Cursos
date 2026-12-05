@@ -74,7 +74,21 @@ function mostrarMensagem(texto, tipo = "info") {
         mensagem.classList.add("mensagem--erro");
     }
 }
+/*Interface*/
+function darBoasVindas() {
+    const ultimaVisita = lerCookie("ultimaVisita");
 
+    if (ultimaVisita) {
+        const data = new Date(Number(ultimaVisita)).toLocaleDateString("pt-BR");
+        mostrarMensagem(`Bem-vindo(a) de volta! Última visita: ${data}.`, "sucesso");
+    } else {
+        mostrarMensagem("Bem-vindo(a) ao Painel de Cursos!", "sucesso");
+    }
+
+    gravarCookie("ultimaVisita", Date.now(), 30);
+}
+
+/*Seção de armazenamento*/
 function salvarCursos(cursos) {
     try {
         localStorage.setItem("cursos", JSON.stringify(cursos));
@@ -92,22 +106,37 @@ function carregarCursos() {
     }
 }
 
-/* Alternar o tema */
-titulo.textContent = "Cursos de Tecnologia";
+function lerCookie(nome) {
+    const par = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith(`${nome}=`));
+    return par ? par.split("=")[1] : null;
+}
+function gravarCookie(nome, valor, dias) {
+    const segundos = dias * 24 * 60 * 60;
+    document.cookie = `${nome}=${valor}; max-age=${segundos}; path=/`;
+}
+
+
 let cursos = carregarCursos();
 
 if (localStorage.getItem("tema") === "alternativo") {
     document.body.classList.add("tema-alternativo");
 }
+campoBusca.value = sessionStorage.getItem("termoBusca") || "";
+filtroArea.value = sessionStorage.getItem("filtroAtual") || "todos";
 
+titulo.textContent = "Cursos de Tecnologia";
 renderizarCursos(cursos);
+darBoasVindas();
 
 btnTema.addEventListener("click", () => {
     document.body.classList.toggle("tema-alternativo");
     const ativo = document.body.classList.contains("tema-alternativo");
     localStorage.setItem("tema", ativo ? "alternativo" : "padrao");
     mostrarMensagem(ativo ? "Destaque ativado." : "Destaque desativado.");
-    
+});
+
 lista.addEventListener("click", (event) => {
     const botao = event.target.closest("button");
     if (!botao || !lista.contains(botao)) {
@@ -135,7 +164,6 @@ lista.addEventListener("click", (event) => {
         mostrarMensagem(`Curso "${nome}" removido.`, "sucesso");
     }
 });
-});
 
 /*Filtro por busca e área*/
 function aplicarFiltros() {
@@ -161,12 +189,21 @@ function aplicarFiltros() {
     mostrarMensagem(`${visiveis} ${texto}.`);
 }
 
-campoBusca.addEventListener("input", aplicarFiltros);
-filtroArea.addEventListener("change", aplicarFiltros);
+campoBusca.addEventListener("input", () => {
+    sessionStorage.setItem("termoBusca", campoBusca.value);
+    aplicarFiltros();
+});
+
+filtroArea.addEventListener("change", () => {
+    sessionStorage.setItem("filtroAtual", filtroArea.value);
+    aplicarFiltros();
+});
 
 btnLimpar.addEventListener("click", () => {
     campoBusca.value = "";
     filtroArea.value = "todos";
+    sessionStorage.removeItem("termoBusca");
+    sessionStorage.removeItem("filtroAtual");
     aplicarFiltros();
     campoBusca.focus();
 });
