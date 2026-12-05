@@ -95,14 +95,19 @@ function carregarCursos() {
 /* Alternar o tema */
 titulo.textContent = "Cursos de Tecnologia";
 let cursos = carregarCursos();
+
+if (localStorage.getItem("tema") === "alternativo") {
+    document.body.classList.add("tema-alternativo");
+}
+
 renderizarCursos(cursos);
 
 btnTema.addEventListener("click", () => {
     document.body.classList.toggle("tema-alternativo");
     const ativo = document.body.classList.contains("tema-alternativo");
+    localStorage.setItem("tema", ativo ? "alternativo" : "padrao");
     mostrarMensagem(ativo ? "Destaque ativado." : "Destaque desativado.");
-});
-
+    
 lista.addEventListener("click", (event) => {
     const botao = event.target.closest("button");
     if (!botao || !lista.contains(botao)) {
@@ -129,6 +134,7 @@ lista.addEventListener("click", (event) => {
         renderizarCursos(cursos);
         mostrarMensagem(`Curso "${nome}" removido.`, "sucesso");
     }
+});
 });
 
 /*Filtro por busca e área*/
@@ -164,8 +170,6 @@ btnLimpar.addEventListener("click", () => {
     aplicarFiltros();
     campoBusca.focus();
 });
-
-/*Cadastrar um curso */
 
 function criarBotao(texto, acao, variante) {
     const botao = document.createElement("button");
