@@ -11,50 +11,55 @@ const btnLimpar = document.querySelector ("#btn-limpar");
 
 /*DADOS */
 const NOMES_AREA = {
- programacao: "Programação",
- infraestrutura: "Infraestrutura",
- design: "Design"
+    programacao: "Programação",
+    infraestrutura: "Infraestrutura",
+    design: "Design"
 };
 const CURSOS_INICIAIS = [
- { id: 1, nome: "JavaScript para Web", area: "programacao",
- descricao: "Fundamentos da programação para páginas web." },
- { id: 2, nome: "Montagem e Manutenção", area: "infraestrutura",
- descricao: "Componentes, diagnóstico e manutenção." },
- { id: 3, nome: "Design de Interfaces", area: "design",
- descricao: "Organização visual e prototipação." }
+    { id: 1, nome: "JavaScript para Web", area: "programacao",
+    descricao: "Fundamentos da programação para páginas web." },
+    { id: 2, nome: "Montagem e Manutenção", area: "infraestrutura",
+    descricao: "Componentes, diagnóstico e manutenção." },
+    { id: 3, nome: "Design de Interfaces", area: "design",
+    descricao: "Organização visual e prototipação." }
 ];
 
 /* CRIAR CARD */
 function criarCardCurso(curso) {
- const card = document.createElement("article");
- card.classList.add("card-curso");
- card.dataset.id = curso.id;
- card.dataset.area = curso.area;
- const tituloCard = document.createElement("h2");
- tituloCard.textContent = curso.nome;
- const descricao = document.createElement("p");
- descricao.classList.add("descricao");
- descricao.textContent = curso.descricao;
- const detalhes = document.createElement("p");
- detalhes.classList.add("detalhes", "oculto");
- detalhes.textContent = `Área: ${NOMES_AREA[curso.area]} · código ${curso.id}`;
- card.append(
- tituloCard,
- descricao,
- criarBotao("Ver detalhes", "detalhes", "botao--principal"),
- detalhes,
- criarBotao("Remover", "remover", "botao--perigo")
- );
- return card;
+    const card = document.createElement("article");
+    card.classList.add("card-curso");
+    card.dataset.id = curso.id;
+    card.dataset.area = curso.area;
+
+    const tituloCard = document.createElement("h2");
+    tituloCard.textContent = curso.nome;
+
+    const descricao = document.createElement("p");
+    descricao.classList.add("descricao");
+    descricao.textContent = curso.descricao;
+
+    const detalhes = document.createElement("p");
+    detalhes.classList.add("detalhes", "oculto");
+    detalhes.textContent = `Área: ${NOMES_AREA[curso.area]} · código ${curso.id}`;
+
+    card.append(
+        tituloCard,
+        descricao,
+        criarBotao("Ver detalhes", "detalhes", "botao--principal"),
+        detalhes,
+        criarBotao("Remover", "remover", "botao--perigo")
+    );
+
+    return card;
 }
 
-/*Desenhando a lista */
+/* Desenhando a lista */
 function renderizarCursos(cursos) {
- lista.replaceChildren();
- cursos.forEach((curso) => {
- lista.append(criarCardCurso(curso));
- });
- aplicarFiltros();
+    lista.replaceChildren();
+    cursos.forEach((curso) => {
+        lista.append(criarCardCurso(curso));
+    });
+    aplicarFiltros();
 }
 
 /*Mostrar mensagem*/
@@ -116,9 +121,13 @@ lista.addEventListener("click", (event) => {
     }
 
     if (botao.dataset.acao === "remover") {
-    const nome = card.querySelector("h2").textContent;
-    card.remove();
-    mostrarMensagem(`Curso "${nome}" removido.`, "sucesso");
+        const id = Number(card.dataset.id);
+        const nome = card.querySelector("h2").textContent;
+
+        cursos = cursos.filter((curso) => curso.id !== id);
+        salvarCursos(cursos);
+        renderizarCursos(cursos);
+        mostrarMensagem(`Curso "${nome}" removido.`, "sucesso");
     }
 });
 
@@ -167,33 +176,6 @@ function criarBotao(texto, acao, variante) {
     return botao;
 }
 
-function criarCard(nome, area) {
-    const card = document.createElement("article");
-    card.classList.add("card-curso");
-    card.dataset.area = area;
-
-    const tituloCard = document.createElement("h2");
-    tituloCard.textContent = nome;
-
-    const descricao = document.createElement("p");
-    descricao.classList.add("descricao");
-    descricao.textContent = "Curso cadastrado pelo formulário.";
-
-    const detalhes = document.createElement("p");
-    detalhes.classList.add("detalhes", "oculto");
-    detalhes.textContent = `Área: ${area}.`;
-
-    card.append(
-        tituloCard,
-        descricao,
-        criarBotao("Ver detalhes", "detalhes", "botao--principal"),
-        detalhes,
-        criarBotao("Remover", "remover", "botao--perigo")
-    );
-
-    return card;
-}
-
 formulario.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -206,7 +188,16 @@ formulario.addEventListener("submit", (event) => {
         return;
     }
 
-    lista.append(criarCard(nome, area));
+    const novoCurso = {
+        id: Date.now(),
+        nome: nome,
+        area: area,
+        descricao: `Curso de ${NOMES_AREA[area]} cadastrado pelo formulário.`
+    };
+
+    cursos.push(novoCurso);
+    salvarCursos(cursos);
+    renderizarCursos(cursos);
 
     campoNome.value = "";
     mostrarMensagem(`Curso "${nome}" cadastrado!`, "sucesso");
