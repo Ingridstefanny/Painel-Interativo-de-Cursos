@@ -70,9 +70,26 @@ function mostrarMensagem(texto, tipo = "info") {
     }
 }
 
+function salvarCursos(cursos) {
+    try {
+        localStorage.setItem("cursos", JSON.stringify(cursos));
+    } catch (erro) {
+        mostrarMensagem("Não foi possível salvar os dados.", "erro");
+    }
+}
+
+function carregarCursos() {
+    try {
+        const dados = localStorage.getItem("cursos");
+        return dados ? JSON.parse(dados) : CURSOS_INICIAIS;
+    } catch (erro) {
+        return CURSOS_INICIAIS;
+    }
+}
+
 /* Alternar o tema */
 titulo.textContent = "Cursos de Tecnologia";
-let cursos = CURSOS_INICIAIS;
+let cursos = carregarCursos();
 renderizarCursos(cursos);
 
 btnTema.addEventListener("click", () => {
