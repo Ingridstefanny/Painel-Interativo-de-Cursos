@@ -48,6 +48,15 @@ function criarCardCurso(curso) {
  return card;
 }
 
+/*Desenhando a lista */
+function renderizarCursos(cursos) {
+ lista.replaceChildren();
+ cursos.forEach((curso) => {
+ lista.append(criarCardCurso(curso));
+ });
+ aplicarFiltros();
+}
+
 /*Mostrar mensagem*/
 function mostrarMensagem(texto, tipo = "info") {
     mensagem.textContent = texto;
@@ -63,7 +72,8 @@ function mostrarMensagem(texto, tipo = "info") {
 
 /* Alternar o tema */
 titulo.textContent = "Cursos de Tecnologia";
-mostrarMensagem("Bem-vindos ao painel!");
+let cursos = CURSOS_INICIAIS;
+renderizarCursos(cursos);
 
 btnTema.addEventListener("click", () => {
     document.body.classList.toggle("tema-alternativo");
@@ -115,7 +125,8 @@ function aplicarFiltros() {
         }
     });
 
-    mostrarMensagem(`${visiveis} curso(s) encontrado(s).`);
+    const texto = visiveis === 1 ? "curso encontrado" : "cursos encontrados";
+    mostrarMensagem(`${visiveis} ${texto}.`);
 }
 
 campoBusca.addEventListener("input", aplicarFiltros);
