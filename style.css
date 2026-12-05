@@ -157,3 +157,14 @@ button:focus-visible, input:focus-visible, select:focus-visible{
         flex-direction: column;
     }
 }
+
+#form-cadastro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+#form-cadastro .campo {
+    width: 100%;
+}
